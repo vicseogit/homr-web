@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>homr in the browser</title>
+<link rel="stylesheet" href="reader.css">
+<h1>homr in the browser</h1>
+<p>Reads a picture of a page of piano music into MusicXML on this computer. The picture is not sent anywhere.</p>
+<p><label>A picture of a page: <input type="file" id="file" accept="image/png,image/jpeg" multiple></label></p>
+<pre id="log" aria-live="polite"></pre>
+<p id="out"></p>
+<p>Uses homr (<a href="https://github.com/liebharc/homr">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0.
+homr model weights by the homr contributors, licensed under CC BY-SA 4.0, changed: smaller files.
+<a href="https://github.com/vicseogit/homr-web">Source code and models of this page</a>.</p>
+<script type="module" src="reader.js"></script>
+</html>

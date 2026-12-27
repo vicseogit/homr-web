@@ -1,0 +1,78 @@
+{
+ "license": "CC BY-SA 4.0",
+ "credit": "homr model weights by the homr contributors, https://github.com/liebharc/homr, licensed under CC BY-SA 4.0; changed, see README.md",
+ "models": {
+  "segment": {
+   "file": "segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx",
+   "version": "homr 1.0.0",
+   "size": 28672430,
+   "sha256": "45eb0a20fdae143aff5b43a565ba8fd8f1da63471c9a2e12292645e005c66546",
+   "original": "6ed36640db4ef5d223098b6d5efe4eda97c66b24a2c72faab8a018c749003a8d",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx.part1",
+    "segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx.part2"
+   ]
+  },
+  "encoder": {
+   "file": "encoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx",
+   "version": "homr 1.0.0",
+   "size": 26452510,
+   "sha256": "2e329a7d1f113f18069f7f2f11bf9336097e9522725eb78ac7746b2ff3946fc0",
+   "original": "5d3e126bf82659119f043d02e175049fb6caee258d10722655baa2e5dbbc0101",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "encoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx.part1",
+    "encoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx.part2"
+   ],
+   "pair": "617"
+  },
+  "decoder": {
+   "file": "decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx",
+   "version": "homr 1.0.0",
+   "size": 47312782,
+   "sha256": "ff58491cf471d95c02d8851b1d19f7d15795b9ae068eec300a0c3a3ae2dff8de",
+   "original": "a9ec701ded132e720807b1d0910bc6ee0677cba1c2807a4d4c82cdf5ba48c691",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx.part1",
+    "decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx.part2",
+    "decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx.part3"
+   ],
+   "pair": "617"
+  },
+  "numbers": {
+   "file": "numbers_v1.onnx",
+   "version": "homr 1.0.0",
+   "size": 7118521,
+   "sha256": "499611a9e3ac8543af4d348729d468584dc07b39d43dfcc10f138b2b94d43fcc",
+   "original": "9631b7de3c1300f1388d1580d1ed455a9bf19bf4c65be68c16da93ee5b4f8f48",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "numbers_v1.onnx.part1"
+   ]
+  },
+  "relations": {
+   "file": "staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.onnx",
+   "version": "homr 1.0.0",
+   "size": 791766,
+   "sha256": "367571f529856662e66da2928f4541348de54ac6e9cb33ca0f1f8bc29339b620",
+   "original": "893336b40287303b335b3c9ff9c678316e6f00d95e87973fe12cd0e4d0b2a582",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.onnx.part1"
+   ]
+  },
+  "pieces": {
+   "file": "staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.onnx",
+   "version": "homr 1.0.0",
+   "size": 694596,
+   "sha256": "02bf14580958c0416154b1e11f7f8cfe7e53bab5913f5b43669a7b8e91fa4f07",
+   "original": "24c77f647cb0f8f01480089c2f43648c7aead76e75d0ab26667445f3e2fd3f65",
+   "at": "https://cdn.jsdelivr.net/gh/vicseogit/homr-web@1.0.0/models/",
+   "parts": [
+    "staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.onnx.part1"
+   ]
+  }
+ }
+}

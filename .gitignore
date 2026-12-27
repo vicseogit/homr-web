@@ -1,0 +1,4 @@
+__pycache__/
+*.onnx
+node_modules/
+dist/
