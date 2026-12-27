@@ -1,5 +1,5 @@
 // The parts of the models and the list of them.
-//   node tools/models.mjs <folder with the changed .onnx files> <folder with the originals> <address of the parts>
+//   node tools/models.mjs <folder with the changed .onnx files> <folder with the originals> <address of the parts> [another one]
 // Writes models/<file>.partN (at most 16 MB each: jsDelivr takes files up to 20 MB from GitHub) and web/models.json.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROLES, roleOf, wrong } from '../web/models.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), PART = 16e6, HOMR = '1.0.0';
-const [mine, theirs, at] = process.argv.slice(2);
+const [mine, theirs, ...at] = process.argv.slice(2);
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.onnx') ? [p] : []; });
 const hash = (b) => createHash('sha256').update(b).digest('hex');
 const originals = Object.fromEntries(walk(theirs).map((p) => [basename(p), hash(readFileSync(p))]));

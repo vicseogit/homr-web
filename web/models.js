@@ -2,7 +2,8 @@
 //
 // models.json: { models: { <role>: { file, version, size, sha256, at, parts, pair? } } }
 //   role   segment | encoder | decoder | numbers | relations | pieces
-//   at     the folder with the parts; each model has its own, so one can be replaced and the rest stay where they are
+//   at     the folders with the parts, the first is asked first, the next when it does not answer; each model has its own,
+//          so one can be replaced and the rest stay where they are
 //   pair   the encoder and the decoder were trained together and are replaced together: both must name the same pair
 //
 // A file is put together from its parts, its SHA-256 is compared with the one here, and only then is it used and kept
@@ -21,7 +22,7 @@ export function wrong(list) {
     const m = models[role];
     if (!m) return `no model for ${role}`;
     if (!/^[0-9a-f]{64}$/.test(m.sha256 || '')) return `${role}: no SHA-256`;
-    if (!(m.size > 0) || !/^(https:\/\/|http:\/\/localhost:)/.test(m.at || '') || !m.parts?.length) return `${role}: size, at or parts`;
+    if (!(m.size > 0) || !Array.isArray(m.at) || !m.at.length || !m.parts?.length || !m.at.every((a) => /^(https:\/\/|http:\/\/localhost:).+\/$/.test(a))) return `${role}: size, at or parts`;
   }
   if (!models.encoder.pair || models.encoder.pair !== models.decoder.pair) return 'the encoder and the decoder are not a pair';
   return null;
@@ -50,9 +51,9 @@ export async function openList(url, onProgress = () => {}) {
     const bytes = new Uint8Array(m.size); let at = 0;
     for (const part of m.parts) {
       const from = at;
-      for (let turn = 1; ; turn++) { // a part that broke off is asked for once more
+      for (let turn = 0; ; turn++) { // a part that did not come is asked for once more, elsewhere if there is an elsewhere
         try {
-          const got = await fetch(m.at + part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+          const got = await fetch(m.at[turn % m.at.length] + part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
           if (!got.ok) throw new Error(String(got.status));
           for (const reader = got.body.getReader(); ;) {
             const { done, value } = await reader.read();
@@ -63,9 +64,9 @@ export async function openList(url, onProgress = () => {}) {
           break;
         } catch (e) {
           if (e instanceof Refused) throw e;
-          if (turn === 2) throw new Refused('network', `${part}: ${e.message}`);
+          if (turn) throw new Refused('network', `${part}: ${e.message}`);
           count(from - at); at = from;
-          await new Promise((go) => setTimeout(go, 1500));
+          await new Promise((go) => setTimeout(go, 700));
         }
       }
     }
