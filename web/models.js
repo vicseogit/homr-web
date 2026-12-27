@@ -49,17 +49,25 @@ export async function openList(url, onProgress = () => {}) {
     coming = true;
     const bytes = new Uint8Array(m.size); let at = 0;
     for (const part of m.parts) {
-      let got;
-      try {
-        got = await fetch(m.at + part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-        if (!got.ok) throw new Error(String(got.status));
-        for (const reader = got.body.getReader(); ;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          if (at + value.length > m.size) throw new Refused('model', `${m.file} is longer than it should be`);
-          bytes.set(value, at); at += value.length; count(value.length);
+      const from = at;
+      for (let turn = 1; ; turn++) { // a part that broke off is asked for once more
+        try {
+          const got = await fetch(m.at + part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+          if (!got.ok) throw new Error(String(got.status));
+          for (const reader = got.body.getReader(); ;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (at + value.length > m.size) throw new Refused('model', `${m.file} is longer than it should be`);
+            bytes.set(value, at); at += value.length; count(value.length);
+          }
+          break;
+        } catch (e) {
+          if (e instanceof Refused) throw e;
+          if (turn === 2) throw new Refused('network', `${part}: ${e.message}`);
+          count(from - at); at = from;
+          await new Promise((go) => setTimeout(go, 1500));
         }
-      } catch (e) { throw e instanceof Refused ? e : new Refused('network', `${part}: ${e.message}`); }
+      }
     }
     return at === m.size ? bytes : bytes.subarray(0, at);
   }

@@ -42,7 +42,7 @@ node tools/server.mjs        # http://localhost:8795/?list=local.json takes the 
 ```
 
 To put it on a site, copy `web/` and give it the policy in `tools/server.mjs`. In a frame it talks by messages;
-the list of them is at the top of `web/reader.js`. The first visit downloads about 128 MB; the models stay in the browser.
+the list of them is at the top of `web/reader.js`. A spoiled or replaced model file is refused by its SHA-256. The first visit downloads about 128 MB; the models stay in the browser.
 
 To make the files again (Python with `onnx` and `numpy`):
 
@@ -50,7 +50,7 @@ To make the files again (Python with `onnx` and `numpy`):
 pip install "homr[cpu]==1.0.0" && homr --init
 python tools/shrink.py <installed homr> <out>
 python tools/decoder_loop.py <installed homr>/transformer/decoder_….onnx <out>/transformer/decoder_….onnx
-node tools/models.mjs <out> <installed homr> <address of the parts>
+node tools/models.mjs <out> <installed homr> <address of the parts>   # one model alone: put its file in place and edit its entry in web/models.json
 node tools/bundle.mjs
 ```
 
