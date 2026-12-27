@@ -35,7 +35,7 @@ right and this version 468:
 ## Use
 
 It needs a computer with Chrome or Edge 137 or newer (WebAssembly JavaScript Promise Integration) and 2 to 3 GB of free memory.
-With a graphics card (WebGPU) it is about twice as fast. Phones, Safari and Firefox were not tried.
+With a graphics card (WebGPU) it is faster. Phones, Safari and Firefox were not tried.
 
 ```bash
 node tools/server.mjs        # http://localhost:8795/?list=local.json takes the models from this folder
